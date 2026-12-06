@@ -29,6 +29,9 @@ The report includes:
 - `render_report.R` – R script used to render the report with parameters
 - `Makefile` – Automates the report-building process
 - `README.md` – Project description and instructions
+- `renv.lock` – Records the R package versions used in the project
+- `renv/` – Files used to manage the project-specific R package environment
+- `.Rprofile` – Automatically activates the renv environment
 
 ## Data Source
 
@@ -54,15 +57,21 @@ CDC SARS-CoV-2 wastewater surveillance data, subsetted to Georgia.
 
 The report is generated using R and a Makefile.
 
-**Requirements:** R, Make, and the R packages used in the project scripts, including `rmarkdown`, `dplyr`, `ggplot2`, `tidyr`, `lubridate`, and `sf`.
+**Requirements:** R (version 4.5.1 recommended), Make, and Pandoc.
 
-From the main project directory, run:
+From the main project directory, install the required R packages using:
+
+```bash
+make install
+```
+
+This synchronizes the package environment using the package versions recorded in `renv.lock`.
+
+To generate the report, run:
 
 ```bash
 make
 ```
-
-This generates the cleaned dataset, tables, figures, and final HTML report.
 
 The completed report can be viewed by opening `final_report.html`.
 
@@ -72,7 +81,6 @@ To remove generated files and rebuild the report:
 make clean
 make
 ```
-
 ## Customizing the Report
 
 Figure 1 is parameterized to display wastewater viral activity over a selected number of months.

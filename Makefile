@@ -1,7 +1,7 @@
 MAP_MONTHS ?= 6
 export MAP_MONTHS
 
-.PHONY: all clean report 
+.PHONY: all clean report install
 all: final_report.html
 
 clean:
@@ -31,3 +31,5 @@ final_report.html: final_report.Rmd render_report.R code/02_figure1.R data/clean
 report:
 	$(MAKE) -B final_report.html
 
+install:
+	Rscript -e "renv::restore(prompt=FALSE)"
